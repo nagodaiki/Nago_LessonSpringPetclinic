@@ -84,6 +84,12 @@ $(function() {
 					return todo.completed;
 				}
 
+				// Incompleted
+				if (filter === "incomplete") {
+					return !todo.completed;
+				}
+
+				// All
 				return true;
 			})
 			.forEach(todo => {
@@ -105,11 +111,11 @@ $(function() {
 				const title = $("<span>")
 					.text(todo.title)
 					.addClass("todo-title");
-					
-					// 完了済みならcompletedクラスを付ける
-					if (todo.completed) {
-						title.addClass("completed");
-					}
+
+				// 完了済みならcompletedクラスを付ける
+				if (todo.completed) {
+					title.addClass("completed");
+				}
 
 				// 個別削除ボタン
 				const deleteButton = $("<button>")
@@ -131,6 +137,17 @@ $(function() {
 			});
 	}
 
+	
+
+	/* =========================
+	   Todo一覧の表示切り替え
+	   ========================= */
+
+	$("#statusFilter").on("change", function() {
+
+		render();
+
+	});
 
 	/* =========================
 	   初期表示
